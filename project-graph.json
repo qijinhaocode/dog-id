@@ -1,0 +1,98 @@
+{
+  "graph": {
+    "nodes": {
+      "auth-service": {
+        "name": "auth-service",
+        "type": "app",
+        "data": {
+          "root": "apps/auth-service",
+          "name": "auth-service",
+          "$schema": "../../node_modules/nx/schemas/project-schema.json",
+          "projectType": "application",
+          "sourceRoot": "apps/auth-service",
+          "tags": [],
+          "targets": {
+            "build": {
+              "executor": "@nx-go/nx-go:build",
+              "options": {
+                "outputPath": "dist/apps/auth-service/main",
+                "main": "apps/auth-service/main.go"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "serve": {
+              "executor": "@nx-go/nx-go:serve",
+              "options": {
+                "main": "apps/auth-service/main.go"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "test": {
+              "executor": "@nx-go/nx-go:test",
+              "configurations": {},
+              "options": {},
+              "parallelism": true
+            },
+            "lint": {
+              "executor": "@nx-go/nx-go:lint",
+              "configurations": {},
+              "options": {},
+              "parallelism": true
+            }
+          },
+          "implicitDependencies": []
+        }
+      },
+      "user-service": {
+        "name": "user-service",
+        "type": "app",
+        "data": {
+          "root": "apps/user-service",
+          "name": "user-service",
+          "$schema": "../../node_modules/nx/schemas/project-schema.json",
+          "projectType": "application",
+          "sourceRoot": "apps/user-service",
+          "tags": [],
+          "targets": {
+            "build": {
+              "executor": "@nx-go/nx-go:build",
+              "options": {
+                "outputPath": "dist/apps/user-service/main",
+                "main": "apps/user-service/main.go"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "serve": {
+              "executor": "@nx-go/nx-go:serve",
+              "options": {
+                "main": "apps/user-service/main.go"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "test": {
+              "executor": "@nx-go/nx-go:test",
+              "configurations": {},
+              "options": {},
+              "parallelism": true
+            },
+            "lint": {
+              "executor": "@nx-go/nx-go:lint",
+              "configurations": {},
+              "options": {},
+              "parallelism": true
+            }
+          },
+          "implicitDependencies": []
+        }
+      }
+    },
+    "dependencies": {
+      "auth-service": [],
+      "user-service": []
+    }
+  }
+}

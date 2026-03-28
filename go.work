@@ -1,0 +1,10 @@
+go 1.25.4
+
+use (
+	./apps/auth-service
+	./apps/notification-service
+	./apps/order-service
+	./apps/payment-service
+	./apps/user-service
+	./libs/logger
+)

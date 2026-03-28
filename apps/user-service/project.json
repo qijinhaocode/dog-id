@@ -1,0 +1,38 @@
+{
+  "name": "user-service",
+  "root": "apps/user-service",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/user-service",
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "go build -o ../../dist/apps/user-service/main main.go",
+        "cwd": "apps/user-service"
+      }
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "go run main.go",
+        "cwd": "apps/user-service"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "go test ./...",
+        "cwd": "apps/user-service"
+      }
+    },
+    "docker-build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "docker build -t dog-id/user-service:latest --build-arg APP_NAME=user-service -f ../../Dockerfile ../..",
+        "cwd": "apps/user-service"
+      }
+    }
+  },
+  "tags": []
+}

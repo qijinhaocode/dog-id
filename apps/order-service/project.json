@@ -1,0 +1,38 @@
+{
+  "name": "order-service",
+  "root": "apps/order-service",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/order-service",
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "go build -o ../../dist/apps/order-service/main main.go",
+        "cwd": "apps/order-service"
+      }
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "go run main.go",
+        "cwd": "apps/order-service"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "go test ./...",
+        "cwd": "apps/order-service"
+      }
+    },
+    "docker-build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "docker build -t dog-id/order-service:latest --build-arg APP_NAME=order-service -f ../../Dockerfile ../..",
+        "cwd": "apps/order-service"
+      }
+    }
+  },
+  "tags": []
+}

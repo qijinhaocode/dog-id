@@ -1,0 +1,38 @@
+{
+  "name": "payment-service",
+  "root": "apps/payment-service",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/payment-service",
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "go build -o ../../dist/apps/payment-service/main main.go",
+        "cwd": "apps/payment-service"
+      }
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "go run main.go",
+        "cwd": "apps/payment-service"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "go test ./...",
+        "cwd": "apps/payment-service"
+      }
+    },
+    "docker-build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "docker build -t dog-id/payment-service:latest --build-arg APP_NAME=payment-service -f ../../Dockerfile ../..",
+        "cwd": "apps/payment-service"
+      }
+    }
+  },
+  "tags": []
+}

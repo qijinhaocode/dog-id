@@ -1,0 +1,38 @@
+{
+  "name": "notification-service",
+  "root": "apps/notification-service",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/notification-service",
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "go build -o ../../dist/apps/notification-service/main main.go",
+        "cwd": "apps/notification-service"
+      }
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "go run main.go",
+        "cwd": "apps/notification-service"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "go test ./...",
+        "cwd": "apps/notification-service"
+      }
+    },
+    "docker-build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "docker build -t dog-id/notification-service:latest --build-arg APP_NAME=notification-service -f ../../Dockerfile ../..",
+        "cwd": "apps/notification-service"
+      }
+    }
+  },
+  "tags": []
+}
