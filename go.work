@@ -5,6 +5,8 @@ use (
 	./apps/notification-service
 	./apps/order-service
 	./apps/payment-service
+	./apps/school-service
+	./apps/supplier-service
 	./apps/user-service
 	./libs/logger
 )

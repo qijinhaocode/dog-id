@@ -1,0 +1,38 @@
+{
+  "name": "supplier-service",
+  "root": "apps/supplier-service",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/supplier-service",
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "go build -o ../../dist/apps/supplier-service/main main.go",
+        "cwd": "apps/supplier-service"
+      }
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "go run main.go",
+        "cwd": "apps/supplier-service"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "go test ./...",
+        "cwd": "apps/supplier-service"
+      }
+    },
+    "docker-build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "docker build -t dog-id/supplier-service:latest --build-arg APP_NAME=supplier-service -f ../../Dockerfile ../..",
+        "cwd": "apps/supplier-service"
+      }
+    }
+  },
+  "tags": []
+}

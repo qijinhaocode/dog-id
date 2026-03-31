@@ -1,0 +1,8 @@
+# dog-id — 按 apps 下各微服务目录拆分
+apps/auth-service=auth-service
+apps/notification-service=notification-service
+apps/payment-service=payment-service
+apps/user-service=user-service
+apps/order-service/school-service=school-service
+apps/order-service/supplier-service=supplier-service
+apps/order-service/supplier.json=supplier-service

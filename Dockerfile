@@ -9,6 +9,8 @@ COPY apps/auth-service/go.mod apps/auth-service/
 COPY apps/payment-service/go.mod apps/payment-service/
 COPY apps/notification-service/go.mod apps/notification-service/
 COPY apps/order-service/go.mod apps/order-service/
+COPY apps/school-service/go.mod apps/school-service/
+COPY apps/supplier-service/go.mod apps/supplier-service/
 COPY libs/logger/go.mod libs/logger/
 
 # Copy the source code

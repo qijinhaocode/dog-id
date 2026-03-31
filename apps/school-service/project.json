@@ -1,0 +1,38 @@
+{
+  "name": "school-service",
+  "root": "apps/school-service",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/school-service",
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "go build -o ../../dist/apps/school-service/main main.go",
+        "cwd": "apps/school-service"
+      }
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "go run main.go",
+        "cwd": "apps/school-service"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "go test ./...",
+        "cwd": "apps/school-service"
+      }
+    },
+    "docker-build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "docker build -t dog-id/school-service:latest --build-arg APP_NAME=school-service -f ../../Dockerfile ../..",
+        "cwd": "apps/school-service"
+      }
+    }
+  },
+  "tags": []
+}
